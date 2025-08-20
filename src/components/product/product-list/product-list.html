@@ -1,0 +1,26 @@
+<p>{{title}}</p>
+<p [attr.aria-label]="title"></p>
+<h1 [innerText]="title"></h1>
+
+@if(products.length > 0){
+    <h1>Product ({{products.length}})</h1>
+    <ul [class]="currentClasses">
+        @for (product of products | sort:'price' ; track product.id; let i = $index){
+        <li class="pill" (click)="SelectedProduct = product">
+            <app-product-view [id]="product.id"></app-product-view>
+        </li>
+        } @empty {
+        <p>No product found</p>
+        }
+    </ul>
+    <br>
+    <h1>Favorite</h1>
+    <app-favorites></app-favorites>
+}@else{
+    <h1>No product found</h1>
+}
+
+@if(SelectedProduct){
+    <app-product-detail #ProductDetail [product]="SelectedProduct" (added)="onAdded($event)" />
+    <span>{{ProductDetail.product()!.title}}</span>
+}
